@@ -11,19 +11,25 @@ const library = [
     {id: crypto.randomUUID(), title: 'It', author: 'Stephen King', pages: 1138, read: 'Read'},
 ]
 
-function Book (title, author, pages, read) {
+class Book {
+    constructor(title, author, pages, read) {
     this.id = crypto.randomUUID();
     this.title = title;
     this.author = author;
     this.pages = pages;
     this.read = read;
-    this.toggleReadStatus = function () {
+    }
+
+    toggleReadStatus() {
         if (this.read === 'Read') {
             this.read = 'Not Read';
-        } else { this.read = 'Read';
+            console.log('Read status toggled to Not Read');
+        } else {this.read = 'Read';
+            console.log('Read status toggled to Read');
         }
     }
 }
+
 
 function addBookToLibrary (title, author, pages, read) {
     const newBook = new Book(title, author, pages, read)
@@ -62,12 +68,19 @@ function displayBook () {
             
             // 2. Wire up the Read Status toggle event
             readBtn.addEventListener('click', () => {
-                if (typeof book.toggleReadStatus === 'function') {
-                    book.toggleReadStatus(); // Runs your prototype function
-                } else {
-                    // Fallback for hardcoded objects not instantiated via 'new Book()'
-                    book.read = (book.read === 'Read') ? 'Not Read' : 'Read';
-                }
+                // if (typeof book.toggleReadStatus === 'function') {
+                //     book.toggleReadStatus(); // Runs your prototype function
+                    
+                // } 
+                
+                console.log(book);
+                console.log(book instanceof Book);
+                
+                
+                book.toggleReadStatus();
+
+
+
                 displayBook(); // Refresh screen view with new state
             });
 
@@ -90,7 +103,7 @@ function displayBook () {
         }
     )
 
-}
+};
 
 displayBook()
 
