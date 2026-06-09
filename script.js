@@ -68,18 +68,13 @@ function displayBook () {
             
             // 2. Wire up the Read Status toggle event
             readBtn.addEventListener('click', () => {
-                // if (typeof book.toggleReadStatus === 'function') {
-                //     book.toggleReadStatus(); // Runs your prototype function
+                if (typeof book.toggleReadStatus === 'function') {
+                    book.toggleReadStatus(); // Runs your prototype function
                     
-                // } 
-                
-                console.log(book);
-                console.log(book instanceof Book);
-                
-                
-                book.toggleReadStatus();
-
-
+                } else {
+                    // Fallback for hardcoded objects not instantiated via 'new Book()'
+                    book.read = (book.read === 'Read') ? 'Not Read' : 'Read';
+                }
 
                 displayBook(); // Refresh screen view with new state
             });
